@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+
+  <title>NEXORA — Your Personal Workspace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- AUTHENTICATION SCREEN -->
+  <section id="authScreen" class="auth-screen">
+
+    <div class="auth-glow"></div>
+
+    <div class="auth-card">
+
+      <div class="brand-mark">N</div>
+
+      <div class="eyebrow">YOUR PERSONAL OPERATING SYSTEM</div>
+
+      <h1>
+        Make room for<br>
+        <span>what matters.</span>
+      </h1>
+
+      <p class="auth-description">
+        One focused space for your studies, plans, projects
+        and everyday progress.
+      </p>
+
+      <button id="loginBtn" class="btn btn-primary btn-google">
+        <span class="google-g">G</span>
+        Continue with Google
+      </button>
+
+      <p id="authError" class="error" role="alert"></p>
+
+      <div class="auth-foot">
+        PRIVATE WORKSPACE <span>•</span> CLOUD SYNC
+      </div>
+
+    </div>
+
+    <div class="auth-bottom">
+      NEXORA — Plan with intention. Progress with consistency.
+    </div>
+
+  </section>
+
+
+  <!-- MAIN APPLICATION -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+
+      <a class="brand" href="#">
+        <span class="brand-mark brand-small">N</span>
+        <span>NEXORA</span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <nav id="navigation" class="navigation">
+
+        <button class="nav-item active" data-page="dashboard">
+          <span>◫</span> Overview
+        </button>
+
+        <button class="nav-item" data-page="tasks">
+          <span>✓</span> My Tasks
+        </button>
+
+        <button class="nav-item" data-page="weekly">
+          <span>▦</span> Weekly Planner
+        </button>
+
+        <button class="nav-item" data-page="study">
+          <span>◷</span> Study Tracker
+        </button>
+
+        <button class="nav-item" data-page="calendar">
+          <span>▣</span> Calendar & Events
+        </button>
+
+        <button class="nav-item" data-page="habits">
+          <span>✳</span> Habit Tracker
+        </button>
+
+        <button class="nav-item" data-page="projects">
+          <span>◇</span> Projects
+        </button>
+
+        <button class="nav-item" data-page="notes">
+          <span>▤</span> Notes
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="profile">
+
+          <div id="avatar" class="avatar">N</div>
+
+          <div class="profile-info">
+            <strong id="userName">My Workspace</strong>
+            <span>Personal account</span>
+          </div>
+
+        </div>
+
+        <button id="logoutBtn" class="nav-item logout">
+          <span>↪</span> Sign out
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <header class="topbar">
+
+        <div class="topbar-left">
+
+          <button
+            id="menuBtn"
+            class="icon-btn menu-btn"
+            aria-label="Toggle menu"
+          >
+            ☰
+          </button>
+
+          <div class="breadcrumb">
+            Workspace
+            <span>/</span>
+            <strong id="breadcrumb">Overview</strong>
+          </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+          <span id="todayDate" class="today-date"></span>
+
+          <button
+            id="topAddBtn"
+            class="btn btn-primary btn-compact"
+          >
+            ＋ New task
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- DYNAMIC PAGE CONTENT -->
+      <section
+        id="pageContent"
+        class="page-content"
+        aria-live="polite"
+      ></section>
+
+
+      <footer class="footer">
+        <span>NEXORA</span>
+        <span>Built for your next chapter.</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- ADD ITEM MODAL -->
+  <div
+    id="modal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+    <div id="modalBackdrop" class="modal-backdrop"></div>
+
+    <div class="modal-card">
+
+      <div class="modal-head">
+
+        <div>
+          <div class="eyebrow">YOUR WORKSPACE</div>
+          <h2 id="modalTitle">Add item</h2>
+        </div>
+
+        <button
+          id="closeModal"
+          class="icon-btn"
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <form id="itemForm">
+
+        <div id="formFields" class="form-fields"></div>
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            id="cancelModal"
+            class="btn btn-secondary"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+          >
+            Save item ↗
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- NOTIFICATION -->
+  <div id="toast" class="toast" role="status"></div>
+
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
